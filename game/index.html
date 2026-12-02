@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compound Bridge — one word holds two shores</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>🌉 COMPOUND BRIDGE</h1>
+    <p class="tag">Two cliffs. One missing word. The bridge word must finish the left compound <em>and</em> start the right one.</p>
+  </header>
+  <section id="howto">
+    <strong>HOW TO PLAY:</strong> Read the two shores, e.g. <b>SUN ___</b> and <b>___ FISH</b>.
+    Type the one word that makes two real compounds (<b>STAR</b>: sun<i>star</i>… no — think <b>SUNFLOWER / FLOWERPOT</b> style).
+    Cross 10 bridges. Hints cost points, a wrong guess cracks a plank — 3 cracks and the bridge falls.
+    The twist: every answer is a word that lives two lives at once.
+  </section>
+  <section id="hud">
+    <div>🌉 Bridge <span id="round">1</span>/10</div>
+    <div>⭐ Score <span id="score">0</span></div>
+    <div>🪵 Planks <span id="planks">♥♥♥</span></div>
+    <div>🔥 Streak <span id="streak">0</span></div>
+  </section>
+  <section id="scene">
+    <div class="cliff left"><span class="shore" id="leftword">SUN</span><span class="plus">+</span></div>
+    <div id="bridge">
+      <div id="deck"><span id="bridgeword">? ? ?</span></div>
+      <div id="cables"></div>
+      <div id="river">〰〰〰〰〰〰〰〰〰〰</div>
+    </div>
+    <div class="cliff right"><span class="plus">+</span><span class="shore" id="rightword">POT</span></div>
+  </section>
+  <p id="compounds"></p>
+  <section id="controls">
+    <input id="guess" type="text" placeholder="type the bridge word…" autocomplete="off" maxlength="14">
+    <button id="cross">CROSS 🌉</button>
+    <button id="hint">💡 hint (−30)</button>
+    <button id="giveup">give up</button>
+  </section>
+  <p id="feedback">What word joins both shores?</p>
+  <section id="crossed"><h2>Crossed</h2><ul id="crossedlist"></ul></section>
+  <section id="end" hidden>
+    <h2 id="endtitle">Journey complete!</h2>
+    <p id="endstats"></p>
+    <button id="again">CROSS AGAIN</button>
+  </section>
+</main>
+<script src="src/data.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
